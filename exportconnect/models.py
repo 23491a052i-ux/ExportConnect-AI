@@ -1,0 +1,21 @@
+from django.db import models
+class Buyer(models.Model):
+    company=models.CharField(max_length=250)
+    name=models.CharField(max_length=250,blank=True)
+    product=models.CharField(max_length=150,default='Singing bowls')
+    country=models.CharField(max_length=100,default='United States')
+    state=models.CharField(max_length=100,blank=True)
+    city=models.CharField(max_length=100,blank=True)
+    email=models.EmailField(blank=True)
+    phone=models.CharField(max_length=100,blank=True)
+    website=models.URLField(blank=True,max_length=500)
+    source=models.CharField(max_length=100,default='Manual')
+    category=models.CharField(max_length=100,blank=True)
+    classification=models.CharField(max_length=40,default='Unclassified')
+    validation=models.CharField(max_length=40,default='Missing')
+    key=models.CharField(max_length=64,unique=True)
+class History(models.Model):
+    buyer=models.ForeignKey(Buyer,on_delete=models.CASCADE)
+    subject=models.CharField(max_length=250)
+    status=models.CharField(max_length=40)
+    created=models.DateTimeField(auto_now_add=True)
